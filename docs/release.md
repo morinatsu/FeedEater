@@ -11,7 +11,8 @@ FeedEater のリリースビルド作成から Microsoft Store への限定公�
 
 | 仕組み | ファイル | 実行環境・タイミング | 検証・処理内容 |
 | --- | --- | --- | --- |
-| Renovate | `renovate.json` | 毎週土曜 7:00 JST 前 | `minimumReleaseAge: 3 days` を満たす依存更新 PR を作成・一部自動マージ |
+| Renovate | `renovate.json` | 毎週土曜 7:00 JST 前 | 通常の依存更新 PR を作成・一部自動マージ（`vulnerabilityAlerts` は無効化） |
+| Dependabot security updates | GitHub リポジトリ設定 | 脆弱性検知時（随時） | 脆弱性（間接依存を含む）に対する修正 PR を作成 |
 | CI（テスト） | `.github/workflows/test.yml` | `ubuntu-latest`（PR / `main` push） | `npm ci` → `npm run lint` → `npm test` → `npm run build`（スモークテスト含む） |
 | リリースビルド | `.github/workflows/release.yml` | `windows-latest`（`v*` タグ push） | `npm ci` → `npm test` → `npm run release` → GitHub Releases に **Draft** 作成 |
 

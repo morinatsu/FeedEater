@@ -9,6 +9,9 @@
   ],
   "minimumReleaseAge": "3 days",
   "platformAutomerge": true,
+  "vulnerabilityAlerts": {
+    "enabled": false
+  },
   "packageRules": [
     {
       "description": "Group weekly non-major updates and automerge (excluding 0.x minor updates)",
