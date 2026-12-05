@@ -22,7 +22,14 @@
 
 ## リリース履歴
 
-### v0.8.4 (最新)
+### v0.8.5 (最新)
+* **依存ライブラリのアップデートとセキュリティ強化**:
+  - Electron を v42 系へ更新し、`better-sqlite3`・`dompurify`・`electron-updater`・`vite`・`vitest` などの依存パッケージを最新化しました。
+  - 脆弱性対応およびテストカバレッジの強化を行いました。
+* **開発・リリース運用の整備**:
+  - Renovate による定期的な依存更新、GitHub Actions の Node.js 24 ランタイム対応、Microsoft Store リリース手順書を追加しました。
+
+### v0.8.4
 * **ESM環境における起動エラーの修正**:
   - ES Module 出力下の Electron メインプロセスに `createRequire` を注入し、起動時の `require` 不在による例外を解消しました。
 * **スモークテストの最適化**:
