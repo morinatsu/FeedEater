@@ -33,10 +33,11 @@ FeedEater のリリースビルド作成から Microsoft Store への限定公�
 - [ ] **自動マージされた PR の確認**
   * `weekly non-major updates`（1.x 以上の minor/patch、0.x の patch）が自動マージされているか確認します。
   * `main` ブランチの最新コミットで `Test` ワークフロー（`.github/workflows/test.yml`）が成功していることを確認します。
-- [ ] **手動レビュー対象 PR の採否判断**
+- [ ] **手動レビュー対象 PR・Dashboard 承認待ちの採否判断**
   * 以下の PR は `automerge: false` のため、Open のまま残ります。
     * `electron`, `electron-builder`, `electron-updater`, `@electron/fuses`, `better-sqlite3`, `node-abi` の minor 更新（`electron and native minor updates`）
-    * 全パッケージの major 更新、および 0.x の minor 更新
+    * 0.x パッケージの minor 更新
+  * 全パッケージの major 更新は `dependencyDashboardApproval: true` のため自動では PR 化されず、Dependency Dashboard に承認待ちとして一覧表示されます。取り込むタイミングのものをチェックして PR を作成します。
   * 今回取り込むか次回に回すかを判断します（安定性を優先する場合は、ネイティブ依存の更新を今回見送り、別途検証後にマージします）。
 
 ---
