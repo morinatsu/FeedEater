@@ -8,11 +8,17 @@
     "before 7am on saturday"
   ],
   "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
   "platformAutomerge": true,
   "vulnerabilityAlerts": {
     "enabled": false
   },
   "packageRules": [
+    {
+      "description": "Require Dependency Dashboard approval before creating major update PRs",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
     {
       "description": "Group weekly non-major updates and automerge (excluding 0.x minor updates)",
       "matchUpdateTypes": ["minor", "patch"],
