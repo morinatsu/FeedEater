@@ -46,6 +46,11 @@
       "matchUpdateTypes": ["minor"],
       "groupName": "electron and native minor updates",
       "automerge": false
+    },
+    {
+      "description": "Hold TypeScript 7.x until typescript-eslint supports TS 7.1+ (see #130)",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0"
     }
   ]
 }
