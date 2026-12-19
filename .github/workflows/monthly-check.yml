@@ -30,6 +30,10 @@ jobs:
         if: success() || failure()
         run: npm outdated || true
 
-      - name: Security Audit
+      - name: Security Audit (All Dependencies - Info)
         if: success() || failure()
         run: npm audit || true
+
+      - name: Security Audit (Runtime Only)
+        if: success() || failure()
+        run: npm audit --omit=dev --audit-level=moderate
