@@ -5,7 +5,7 @@
   ],
   "timezone": "Asia/Tokyo",
   "schedule": [
-    "before 7am on saturday"
+    "* * * * 6"
   ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
